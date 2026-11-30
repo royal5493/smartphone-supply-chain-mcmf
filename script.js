@@ -1,7 +1,6 @@
 /**
  * Smartphone Supply Chain Multi-Echelon Inventory Allocator
  * Core Graph Algorithm: Minimum Cost Maximum Flow (MCMF) via Successive Shortest Path (Bellman-Ford / SPFA)
- * SIMATS Engineering — DAA Capstone Project
  */
 
 // Multi-Echelon Node Definitions (Coordinates on 960x460 SVG Canvas)
@@ -650,11 +649,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     });
-  });
-
-  // Toggle SIMATS Project Info Header
-  document.getElementById("toggleInfoBtn").addEventListener("click", () => {
-    document.getElementById("projectInfoBanner").classList.toggle("hidden");
   });
 
   // Scenario Switcher

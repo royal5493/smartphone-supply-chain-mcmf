@@ -7,29 +7,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Dark Top Banner matching reference presentation screenshot -->
+  <!-- Dark Top Banner -->
   <header class="top-title-bar">
     <div class="top-title-content">
       <span>Smartphone Supply Chain Multi-Echelon Inventory Allocator Using Graph Algorithms &amp; Minimum Cost Maximum Flow</span>
-      <button id="toggleInfoBtn" class="info-pill-btn" title="Toggle SIMATS Capstone Team Info">Project Info</button>
     </div>
   </header>
 
-  <!-- Collapsible SIMATS Capstone Project Info Card -->
-  <section id="projectInfoBanner" class="project-info-banner hidden">
-    <div class="info-grid">
-      <div>
-        <h4>SIMATS ENGINEERING — DAA CAPSTONE PROJECT</h4>
-        <p class="project-full-title">Smartphone Supply Chain Multi-Echelon Inventory Allocator Using Graph Algorithms and Minimum Cost Maximum Flow</p>
-      </div>
-      <div class="team-details">
-        <p><strong>Guided by:</strong> Dr. Anandh Nagarajan</p>
-        <p><strong>Presented by:</strong> Pavan kumar.B (192424295) &bull; Jashwanth Royal.N (192424256) &bull; Siva Reddy.M (192472310)</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Top Navigation Buttons (4 Modules matching reference UI) -->
+  <!-- Top Navigation Buttons (4 Modules) -->
   <nav class="module-nav">
     <button class="nav-btn active" data-target="module1">Supply Chain Map</button>
     <button class="nav-btn" data-target="module2">MCMF Allocation</button>
@@ -43,10 +28,9 @@
     <section id="module1" class="module-card active-module">
       <h2>Module 1: Multi-Echelon Supply Chain Network and Bottleneck Detection</h2>
       <p class="module-subtitle">
-        Interactive multi-echelon graph: <strong>Suppliers (S)</strong> &rarr; <strong>Assembly Plants (Echelon 1)</strong> &rarr; <strong>Regional Hubs (Echelon 2)</strong> &rarr; <strong>Retail Zones (Echelon 3)</strong> &rarr; <strong>Demand Sink (T)</strong>. Click any route or grid node to toggle supply bottlenecks/disruptions.
+        Interactive multi-echelon graph: <strong>Suppliers (S)</strong> &rarr; <strong>Assembly Plants (Echelon 1)</strong> &rarr; <strong>Regional Hubs (Echelon 2)</strong> &rarr; <strong>Retail Zones (Echelon 3)</strong> &rarr; <strong>Demand Sink (T)</strong>. Click any route to toggle supply bottlenecks/disruptions.
       </p>
 
-      <!-- Dual Visualization Mode: Multi-Echelon Graph SVG + 10x10 Grid View toggle for PPT flexibility -->
       <div class="view-Controls">
         <div class="scenario-selector">
           <label for="scenarioSelect"><strong>Preset Scenario:</strong></label>
@@ -70,7 +54,7 @@
         <svg id="supplyGraphSvg" viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" aria-label="Multi-Echelon Supply Chain Network Graph"></svg>
       </div>
 
-      <!-- Interactive Edge Table Editor (Quickly toggle or inspect edge capacity & cost) -->
+      <!-- Interactive Edge Table Editor -->
       <details class="edge-editor-drawer">
         <summary>Inspect / Edit Multi-Echelon Edge Capacities &amp; Shipping Costs (Click to Expand)</summary>
         <div class="table-scroll">
@@ -97,7 +81,7 @@
       </div>
 
       <div class="status-footer-text" id="module1StatusText">
-        Bottlenecks detected: <strong id="bottleneckCountLabel">2</strong> &nbsp;|&nbsp; Active Multi-Echelon Edges: <strong id="activeEdgeCountLabel">15</strong> &nbsp;|&nbsp; Total Supply Capacity: <strong id="totalSupplyLabel">1,300 units</strong> &nbsp;|&nbsp; Total Retail Demand: <strong id="totalDemandLabel">1,200 units</strong>
+        Bottlenecks detected: <strong id="bottleneckCountLabel">2</strong> &nbsp;|&nbsp; Active Multi-Echelon Edges: <strong id="activeEdgeCountLabel">16</strong> &nbsp;|&nbsp; Total Supply Capacity: <strong id="totalSupplyLabel">1,300 units</strong> &nbsp;|&nbsp; Total Retail Demand: <strong id="totalDemandLabel">1,200 units</strong>
       </div>
     </section>
 
