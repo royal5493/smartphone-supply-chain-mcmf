@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smartphone Supply Chain Multi-Echelon Inventory Allocator (MCMF)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dark Top Banner matching reference presentation screenshot -->
+  <header class="top-title-bar">
+    <div class="top-title-content">
+      <span>Smartphone Supply Chain Multi-Echelon Inventory Allocator Using Graph Algorithms &amp; Minimum Cost Maximum Flow</span>
+      <button id="toggleInfoBtn" class="info-pill-btn" title="Toggle SIMATS Capstone Team Info">Project Info</button>
+    </div>
+  </header>
+
+  <!-- Collapsible SIMATS Capstone Project Info Card -->
+  <section id="projectInfoBanner" class="project-info-banner hidden">
+    <div class="info-grid">
+      <div>
+        <h4>SIMATS ENGINEERING — DAA CAPSTONE PROJECT</h4>
+        <p class="project-full-title">Smartphone Supply Chain Multi-Echelon Inventory Allocator Using Graph Algorithms and Minimum Cost Maximum Flow</p>
+      </div>
+      <div class="team-details">
+        <p><strong>Guided by:</strong> Dr. Anandh Nagarajan</p>
+        <p><strong>Presented by:</strong> Pavan kumar.B (192424295) &bull; Jashwanth Royal.N (192424256) &bull; Siva Reddy.M (192472310)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Navigation Buttons (4 Modules matching reference UI) -->
+  <nav class="module-nav">
+    <button class="nav-btn active" data-target="module1">Supply Chain Map</button>
+    <button class="nav-btn" data-target="module2">MCMF Allocation</button>
+    <button class="nav-btn" data-target="module3">Flow Monitoring</button>
+    <button class="nav-btn" data-target="module4">Route Evaluation</button>
+    <button class="nav-btn show-all-btn" data-target="all">Show All Modules</button>
+  </nav>
+
+  <main class="main-container">
+    <!-- ==================== MODULE 1 ==================== -->
+    <section id="module1" class="module-card active-module">
+      <h2>Module 1: Multi-Echelon Supply Chain Network and Bottleneck Detection</h2>
+      <p class="module-subtitle">
+        Interactive multi-echelon graph: <strong>Suppliers (S)</strong> &rarr; <strong>Assembly Plants (Echelon 1)</strong> &rarr; <strong>Regional Hubs (Echelon 2)</strong> &rarr; <strong>Retail Zones (Echelon 3)</strong> &rarr; <strong>Demand Sink (T)</strong>. Click any route or grid node to toggle supply bottlenecks/disruptions.
+      </p>
+
+      <!-- Dual Visualization Mode: Multi-Echelon Graph SVG + 10x10 Grid View toggle for PPT flexibility -->
+      <div class="view-Controls">
+        <div class="scenario-selector">
+          <label for="scenarioSelect"><strong>Preset Scenario:</strong></label>
+          <select id="scenarioSelect">
+            <option value="standard">Standard Smartphone Launch (1,200 Units Demand)</option>
+            <option value="chip_shortage">Chip &amp; Port Bottleneck (3 Routes Disrupted)</option>
+            <option value="festival_surge">Festival Surge High-Capacity Allocation (1,650 Units)</option>
+          </select>
+        </div>
+        <div class="legend-bar">
+          <span class="legend-item"><span class="dot source-dot"></span> Source / Plant</span>
+          <span class="legend-item"><span class="dot hub-dot"></span> Regional Hub</span>
+          <span class="legend-item"><span class="dot retail-dot"></span> Retail Demand</span>
+          <span class="legend-item"><span class="dot active-flow-dot"></span> Optimal Flow Route</span>
+          <span class="legend-item"><span class="dot blocked-dot"></span> Bottleneck / Blocked</span>
+        </div>
+      </div>
+
+      <!-- Interactive Multi-Echelon SVG Graph -->
+      <div class="graph-canvas-wrapper">
+        <svg id="supplyGraphSvg" viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" aria-label="Multi-Echelon Supply Chain Network Graph"></svg>
+      </div>
+
+      <!-- Interactive Edge Table Editor (Quickly toggle or inspect edge capacity & cost) -->
+      <details class="edge-editor-drawer">
+        <summary>Inspect / Edit Multi-Echelon Edge Capacities &amp; Shipping Costs (Click to Expand)</summary>
+        <div class="table-scroll">
+          <table class="data-table" id="edgeConfigTable">
+            <thead>
+              <tr>
+                <th>Route ID</th>
+                <th>From Node (Echelon)</th>
+                <th>To Node (Echelon)</th>
+                <th>Max Capacity (Units)</th>
+                <th>Unit Cost (₹/Unit)</th>
+                <th>Route Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="action-row center-actions">
+        <button id="detectBottlenecksBtn" class="primary-btn">Detect Bottlenecks</button>
+        <button id="resetNetworkBtn" class="primary-btn">Reset Network</button>
+      </div>
+
+      <div class="status-footer-text" id="module1StatusText">
+        Bottlenecks detected: <strong id="bottleneckCountLabel">2</strong> &nbsp;|&nbsp; Active Multi-Echelon Edges: <strong id="activeEdgeCountLabel">15</strong> &nbsp;|&nbsp; Total Supply Capacity: <strong id="totalSupplyLabel">1,300 units</strong> &nbsp;|&nbsp; Total Retail Demand: <strong id="totalDemandLabel">1,200 units</strong>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2 ==================== -->
+    <section id="module2" class="module-card hidden-module">
+      <h2>Module 2: Minimum Cost Maximum Flow (MCMF) Optimal Inventory Allocation</h2>
+      <p class="module-subtitle">
+        Applies the <strong>Successive Shortest Path (Bellman-Ford / SPFA)</strong> algorithm on the residual graph to compute the maximum smartphone inventory flow at the minimum total transportation cost.
+      </p>
+
+      <div class="action-row">
+        <button id="runMcmfBtn" class="primary-btn">Find Optimal Allocation</button>
+      </div>
+
+      <div class="summary-box" id="module2SummaryBox">
+        <p>Maximum Flow Allocated: <strong id="mcmfMaxFlowVal">1200 units</strong></p>
+        <p>Minimum Total Cost: <strong id="mcmfMinCostVal">₹26,950</strong></p>
+        <p>Augmenting Paths Computed: <strong id="mcmfPathsCountVal">7</strong></p>
+        <p>Allocation Status: <strong id="mcmfStatusVal">Optimal multi-echelon flow found</strong></p>
+      </div>
+
+      <!-- Step-by-Step Augmenting Paths Breakdown -->
+      <div class="sub-card">
+        <h3>Successive Shortest Augmenting Paths Log (Bellman-Ford / SPFA on Residual Graph)</h3>
+        <div class="table-scroll">
+          <table class="data-table" id="augmentingPathsTable">
+            <thead>
+              <tr>
+                <th>Iteration</th>
+                <th>Least-Cost Augmenting Path (S &rarr; Plant &rarr; Hub &rarr; Retail &rarr; T)</th>
+                <th>Bottleneck Flow Added</th>
+                <th>Unit Path Cost</th>
+                <th>Iteration Cost</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3 ==================== -->
+    <section id="module3" class="module-card hidden-module">
+      <h2>Module 3: Multi-Echelon Inventory Flow Monitoring</h2>
+      <p class="module-subtitle">
+        Simulates real-time smartphone shipment allocation across plants, regional distribution hubs, and retail demand zones along the computed MCMF optimal routes.
+      </p>
+
+      <div class="action-row">
+        <button id="startSimBtn" class="primary-btn">Start Flow Simulation</button>
+        <button id="stopSimBtn" class="primary-btn">Stop Simulation</button>
+      </div>
+
+      <div class="summary-box">
+        <p>Allocation Status: <strong id="simStatusLabel">All Retail Demands Fulfilled &#10003;</strong></p>
+        <p>Current Augmenting Route: <strong id="simCurrentRouteLabel">(S &rarr; Noida Plant &rarr; Mumbai Hub &rarr; West Retail &rarr; T)</strong></p>
+        <p>Inventory Units Delivered: <strong id="simUnitsDeliveredLabel">1200 / 1200 units (7 / 7 paths)</strong></p>
+        <div class="progress-track">
+          <div id="simProgressBar" class="progress-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Live Echelon Node Inventory Balance Cards -->
+      <div class="echelon-cards-grid" id="echelonLiveGrid"></div>
+    </section>
+
+    <!-- ==================== MODULE 4 ==================== -->
+    <section id="module4" class="module-card hidden-module">
+      <h2>Route Evaluation</h2>
+      <p class="module-subtitle">
+        Performance evaluation of the Minimum Cost Maximum Flow (MCMF) inventory allocator compared against standard greedy max-flow allocation.
+      </p>
+
+      <div class="summary-box">
+        <p>Total Inventory Allocated: <strong id="evalTotalFlowVal">1200 units</strong></p>
+        <p>Minimum Total Cost (MCMF): <strong id="evalTotalCostVal">₹26,950</strong></p>
+        <p>Greedy / Naive Allocation Cost: <strong id="evalGreedyCostVal">₹34,600 (Saved ₹7,650 / 22.1%)</strong></p>
+        <p>Bottlenecks / Disrupted Routes Avoided: <strong id="evalBottlenecksVal">2</strong></p>
+        <p>Demand Fulfillment Efficiency: <strong id="evalEfficiencyVal">100.0% (Execution Time: 0.38 ms)</strong></p>
+        <p>Evaluation Status: <strong id="evalStatusVal">Route evaluated</strong></p>
+      </div>
+
+      <div class="sub-card">
+        <h3>Edge-by-Edge Optimal Multi-Echelon Flow Allocation Report</h3>
+        <div class="table-scroll">
+          <table class="data-table" id="finalAllocationTable">
+            <thead>
+              <tr>
+                <th>Echelon Stage</th>
+                <th>From Facility</th>
+                <th>To Facility</th>
+                <th>Optimal Flow / Capacity</th>
+                <th>Utilization</th>
+                <th>Unit Cost</th>
+                <th>Total Route Cost</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
